@@ -11,6 +11,8 @@
 </script>
 </head>
 <body>
+<pre id="err" style="position:fixed;z-index:99;left:0;right:0;top:0;margin:0;padding:8px;background:#600;color:#fff;font-size:11px;white-space:pre-wrap;display:none"></pre>
+<script>function showErr(m){var e=document.getElementById("err");e.style.display="block";e.textContent+=m+"\n"}window.addEventListener("error",function(ev){showErr("Error: "+(ev.message||"carga fallida")+" "+(ev.filename||"")+":"+(ev.lineno||""))},true);window.addEventListener("unhandledrejection",function(ev){showErr("Error: "+ev.reason)})</script>
 <canvas id="game"></canvas>
 <div id="dmg"></div>
 <div id="hud">
@@ -30,7 +32,7 @@
  <button id="btn-new">Nueva partida</button><button id="btn-cont">Continuar</button>
  <div class="set"><label>Volumen <input id="s-vol" type="range" value="100"></label><label>Sensibilidad <input id="s-sens" type="range" value="50"></label>
  <label>Calidad <select id="s-q"><option value="low">Baja</option><option value="mid" selected>Media</option><option value="high">Alta</option></select></label></div>
- <p>PC: WASD, ratón, clic disparar, R recargar, Q arma, E abrir, Espacio saltar, Shift correr</p>
+ <p>v3 · PC: WASD, ratón, clic disparar, R recargar, Q arma, E abrir, Espacio saltar, Shift correr</p>
 </div>
 <div id="pause" class="hidden"><h2>PAUSA</h2><button onclick="document.getElementById('btn-pause').click()">Continuar</button><button id="btn-menu">Menú</button></div>
 <div id="end" class="hidden"><h2 id="end-t"></h2><p id="end-s"></p><button id="btn-again">Jugar de nuevo</button></div>
