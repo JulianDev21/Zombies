@@ -1,9 +1,5 @@
 import { Engine } from './engine.js';
-import { loadLevel } from './scene-manager.js';
-
+import { Game } from './game.js';
 const engine = new Engine(document.getElementById('game'));
-document.getElementById('btn-start').addEventListener('click', () => {
-  loadLevel(engine, 'test');
-  document.getElementById('menu').classList.add('hidden');
-});
+new Game(engine);
 engine.start();

@@ -12,12 +12,28 @@
 </head>
 <body>
 <canvas id="game"></canvas>
-<div id="hud"><span id="fps">FPS --</span><span id="stage">Etapa 1: motor y escenas</span></div>
-<div id="menu">
-  <h1>ZOMBIE<br>SURVIVAL 3D</h1>
-  <button id="btn-start">Probar motor</button>
-  <p>Etapa 1 · Arquitectura y motor gráfico</p>
+<div id="dmg"></div>
+<div id="hud">
+ <div class="bars"><div class="bar"><i id="hp"></i></div><div class="bar s"><i id="st"></i></div></div>
+ <div id="left"></div><div id="score"></div>
+ <button id="btn-pause">II</button><span id="fps">FPS --</span>
 </div>
+<div id="msg"></div><div id="hint"></div><div id="cross">+</div>
+<div id="wbox"><b id="wname"></b><span id="ammo"></span></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="touch">
+ <button class="btn" id="b-fire">🔫</button><button class="btn" id="b-aim">◎</button><button class="btn" id="b-reload">↻</button>
+ <button class="btn" id="b-jump">⤒</button><button class="btn" id="b-run">»</button><button class="btn" id="b-swap">⇄</button><button class="btn" id="b-use">E</button>
+</div>
+<div id="menu">
+ <h1>ZOMBIE<br>SURVIVAL 3D</h1>
+ <button id="btn-new">Nueva partida</button><button id="btn-cont">Continuar</button>
+ <div class="set"><label>Volumen <input id="s-vol" type="range" value="100"></label><label>Sensibilidad <input id="s-sens" type="range" value="50"></label>
+ <label>Calidad <select id="s-q"><option value="low">Baja</option><option value="mid" selected>Media</option><option value="high">Alta</option></select></label></div>
+ <p>PC: WASD, ratón, clic disparar, R recargar, Q arma, E abrir, Espacio saltar, Shift correr</p>
+</div>
+<div id="pause" class="hidden"><h2>PAUSA</h2><button onclick="document.getElementById('btn-pause').click()">Continuar</button><button id="btn-menu">Menú</button></div>
+<div id="end" class="hidden"><h2 id="end-t"></h2><p id="end-s"></p><button id="btn-again">Jugar de nuevo</button></div>
 <script type="module" src="main.js"></script>
 </body>
 </html>
