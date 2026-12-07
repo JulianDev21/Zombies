@@ -69,7 +69,7 @@ export class Game{
   const mk=(x,y,len,tag,m)=>{const pv=new THREE.Group();pv.position.set(x,y,0);const l=part(new THREE.BoxGeometry(.16,len,.16),m,0,-len/2,0,tag);l.position.set(0,-len/2,0);pv.add(l);return pv};
   const aL=mk(-.38,1.45,.7,'body',sk),aR=mk(.38,1.45,.7,'body',sk),lL=mk(-.14,.8,.8,'body',cl),lR=mk(.14,.8,.8,'body',cl);aL.rotation.x=aR.rotation.x=-1.3;
   g.add(torso,head,aL,aR,lL,lR);g.scale.setScalar(d.s);const a=Math.random()*6.28,r=28+Math.random()*10;g.position.set(Math.sin(a)*r*.5,0,Math.max(-70,Math.min(25,this.pl.z-Math.cos(a)*r)));
-  g.traverse(m=>{if(m.isMesh)m.userData.z=z});const z={g,d,hp:d.hp,aL,aR,lL,lR,meshes,t:Math.random()*6,cd:0,dead:0,kind};meshes.forEach(m=>m.userData.z=z);this.scene.add(g);this.zs.push(z)}
+  const z={g,d,hp:d.hp,aL,aR,lL,lR,meshes,t:Math.random()*6,cd:0,dead:0,kind};meshes.forEach(m=>m.userData.z=z);this.scene.add(g);this.zs.push(z)}
  blood(p){for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.04,4,4),new THREE.MeshBasicMaterial({color:0xaa0000}));m.position.copy(p);this.scene.add(m);this.fx.push({m,v:new THREE.Vector3((Math.random()-.5)*3,Math.random()*3,(Math.random()-.5)*3),t:.6})}}
  hud(){const p=this.pl,k=ORDER[p.wi];$('hp').style.width=p.hp+'%';$('st').style.width=p.st+'%';$('wname').textContent=W[k].n;$('ammo').textContent=p.ammo[k].mag+' / '+p.ammo[k].res;$('left').textContent='Zombis: '+this.zs.filter(z=>!z.dead).length+' · Oleada '+(this.wave+1)+'/'+WAVES.length;$('score').textContent='★ '+p.score}
  shoot(){const p=this.pl,k=ORDER[p.wi],w=W[k],a=p.ammo[k];if(p.t<p.rec||p.rl>0)return;if(a.mag<=0){this.reload();return}
