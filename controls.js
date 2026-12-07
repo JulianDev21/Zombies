@@ -23,7 +23,7 @@ export class Input{
   bind('b-fire',()=>this.fire=true,()=>this.fire=false);
   bind('b-aim',()=>this.aim=!this.aim);
   bind('b-reload',()=>this.pressed.KeyR=1);bind('b-jump',()=>this.pressed.Space=1);bind('b-swap',()=>this.pressed.KeyQ=1);
-  bind('b-run',()=>{this.sprintT=!this.sprintT;this.sprint=this.sprintT});bind('b-use',()=>this.pressed.KeyE=1);
+  bind('b-run',()=>{this.sprintT=true;this.sprint=true},()=>{this.sprintT=false;this.sprint=false});bind('b-use',()=>this.pressed.KeyE=1);
  }
  take(c){const v=!!this.pressed[c];this.pressed[c]=0;return v}
 }
